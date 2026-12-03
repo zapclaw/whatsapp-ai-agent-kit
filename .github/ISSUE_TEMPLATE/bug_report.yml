@@ -1,0 +1,41 @@
+name: Bug report
+description: A starter or the skill does not work as the README describes.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste a ZapClaw API key, a webhook signing secret, a model API key, a real contact's phone number or message text. Replace them with placeholders before you submit.
+
+        A problem with your ZapClaw account, plan, numbers or messages goes to support in the dashboard instead: https://app.zapclaw.app/support/new
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options:
+        - Node starter
+        - Python starter
+        - Skill (SKILL.md or its references)
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Runtime version
+      description: The output of `node --version` or `python --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the log lines of the starter, without message text or full phone numbers.
+    validations:
+      required: true

@@ -1,0 +1,18 @@
+{
+  "name": "zapclaw-ai-agent-starter-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WhatsApp AI agent starter: ZapClaw webhook in, Anthropic model, ZapClaw send API out.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
+}

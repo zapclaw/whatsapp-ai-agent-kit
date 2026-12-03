@@ -1,0 +1,16 @@
+name: Feature request
+description: Something a starter or the skill should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: The WhatsApp agent behavior you want, and what stops it today. This kit is for business use with customers who wrote to you first.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How you picture it
+      description: Optional. A setting name, a flow or an example conversation.
