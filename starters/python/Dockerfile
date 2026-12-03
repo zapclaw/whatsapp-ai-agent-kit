@@ -1,6 +1,6 @@
 # Build from the repository root so the instructions file is included:
 #   docker build -f starters/python/Dockerfile -t whatsapp-ai-agent .
-FROM python:3.13-slim
+FROM python:3.15-slim
 WORKDIR /app/starters/python
 COPY starters/python/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
