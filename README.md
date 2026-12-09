@@ -11,6 +11,8 @@ What is in the box:
 - **A skill for your coding agent** (`skills/zapclaw-whatsapp`, Agent Skills format). It teaches Claude Code, or any agent that reads Agent Skills, how the ZapClaw API, the webhook signature, the 24 hour window and templates work. Its **interview mode** asks you, one question at a time, about your business (what you sell, hours, common answers, tone, what the agent must never promise, when to bring in a person) and writes the agent's instructions file, `agent/instructions.md`.
 - **Two small starters**, in Node (`starters/node`) and Python (`starters/python`), that behave the same way: they receive ZapClaw webhooks, verify the signature, keep a short history per contact, ask an Anthropic model to answer using your instructions file, send the answer through the ZapClaw API, and hand the conversation to a person when asked.
 
+Prefer n8n, an MCP client or a shared inbox for your team? See the [related repositories](#related-repositories).
+
 This kit is for **business use**: answering people who wrote to your number first. It never starts a conversation with free text. WhatsApp allows free form replies only inside the 24 hour customer service window that opens when the customer writes; to write first or later, you need an approved template and the person's opt in. Do not use it for bulk messaging to people who did not ask for it.
 
 ## Five minute path
@@ -70,6 +72,12 @@ A small VPS or any container host is enough: the starter is one process with a f
 ## Tests
 
 Both starters ship tests that stub the model and ZapClaw, so they need no network and no keys: signature valid and invalid, retry idempotence, history trimming, handoff on and off, ignored events, and the exact outgoing request. CI runs them on every push.
+
+## Related repositories
+
+- [zapclaw/whatsapp-mcp](https://github.com/zapclaw/whatsapp-mcp): the WhatsApp MCP server, so an AI agent in an MCP client (Claude, Cursor, VS Code and others) can read and send your business's WhatsApp messages, with sends you can limit or hold for a person's approval.
+- [zapclaw/n8n-nodes-zapclaw](https://github.com/zapclaw/n8n-nodes-zapclaw): the n8n community node, to send WhatsApp messages and receive signed webhooks in your n8n workflows, if you would rather build the agent in n8n.
+- [zapclaw/whatsapp-official-stack](https://github.com/zapclaw/whatsapp-official-stack): Chatwoot, n8n and Typebot on the official Cloud API through ZapClaw, as a Docker Compose file and an Easypanel template, for a shared inbox where your team answers.
 
 ## Security
 

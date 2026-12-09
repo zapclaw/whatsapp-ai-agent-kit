@@ -11,6 +11,8 @@ Qué incluye:
 - **Una skill para tu agente de código** (`skills/zapclaw-whatsapp`, formato Agent Skills). Le enseña a Claude Code, o a cualquier agente que lea Agent Skills, cómo funcionan la API de ZapClaw, la firma del webhook, la ventana de 24 horas y las plantillas. Su **modo entrevista** te pregunta, una pregunta a la vez, sobre tu negocio (qué vendes, horarios, respuestas frecuentes, tono, qué nunca debe prometer el agente, cuándo llamar a una persona) y escribe el archivo de instrucciones del agente, `agent/instructions.md`.
 - **Dos starters pequeños**, en Node (`starters/node`) y en Python (`starters/python`), que se comportan igual: reciben los webhooks de ZapClaw, verifican la firma, guardan un historial corto por contacto, piden a un modelo de Anthropic que responda según tu archivo de instrucciones, envían la respuesta por la API de ZapClaw y pasan la conversación a una persona cuando se les pide.
 
+¿Prefieres n8n, un cliente MCP o una bandeja compartida para tu equipo? Consulta los [repositorios relacionados](#repositorios-relacionados).
+
 Este kit es para **uso empresarial**: responder a personas que escribieron primero a tu número. Nunca inicia una conversación con texto libre. WhatsApp solo permite respuestas libres dentro de la ventana de atención de 24 horas, que se abre cuando el cliente escribe; para escribir primero o después de ese plazo hace falta una plantilla aprobada y el consentimiento (opt in) de la persona. No lo uses para envíos masivos a quien no los pidió.
 
 ## Camino de cinco minutos
@@ -70,6 +72,12 @@ Un VPS pequeño o cualquier servicio de contenedores basta: el starter es un pro
 ## Pruebas
 
 Los dos starters incluyen pruebas que simulan el modelo y ZapClaw, así que no necesitan red ni claves: firma válida e inválida, idempotencia ante reenvíos, recorte del historial, traspaso activado y desactivado, eventos ignorados y la solicitud de salida exacta. El CI las ejecuta en cada push.
+
+## Repositorios relacionados
+
+- [zapclaw/whatsapp-mcp](https://github.com/zapclaw/whatsapp-mcp): el servidor MCP de WhatsApp, para que un agente de IA en un cliente MCP (Claude, Cursor, VS Code y otros) lea y envíe los mensajes de WhatsApp de tu negocio, con envíos que puedes limitar o retener hasta que una persona los apruebe.
+- [zapclaw/n8n-nodes-zapclaw](https://github.com/zapclaw/n8n-nodes-zapclaw): el nodo de la comunidad para n8n, para enviar mensajes de WhatsApp y recibir webhooks firmados en tus flujos de n8n, si prefieres armar el agente en n8n.
+- [zapclaw/whatsapp-official-stack](https://github.com/zapclaw/whatsapp-official-stack): Chatwoot, n8n y Typebot sobre la API oficial de WhatsApp (Cloud API) a través de ZapClaw, como un archivo Docker Compose y una plantilla de Easypanel, para una bandeja compartida donde responde tu equipo.
 
 ## Seguridad
 
