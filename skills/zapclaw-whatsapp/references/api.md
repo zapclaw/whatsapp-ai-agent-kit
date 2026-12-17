@@ -10,6 +10,7 @@ Source of truth: https://zapclaw.app/openapi.yaml and https://zapclaw.app/docs.h
 - POST /api/v1/send/media
 - GET /api/v1/send/numbers
 - GET /api/v1/send/templates
+- GET /api/v1/send/messages
 - Typing indicator
 - Status codes and error codes
 - Idempotency
@@ -79,6 +80,10 @@ Lists the connected numbers: use it to find the valid `from` values. Each entry 
 ## GET /api/v1/send/templates
 
 Lists approved templates. Filters: `from` (a number), `name`, `language`, `category`. Each template has `name`, `language`, `category`, `status`, `bodyText`, and its header, body, footer and buttons with the variables to fill and the longest value each accepts. Category decides the price: a MARKETING template costs more than a UTILITY one. Check `pendingCategory` before relying on a template.
+
+## GET /api/v1/send/messages
+
+Lists messages, sent and received, newest first, a page at a time. Filters: `from`, `direction` (`inbound` or `outbound`), `status`, `since` (included), `until` (excluded), `limit` (1 to 100, default 20) and `cursor` (the `nextCursor` of the previous page, with the same filters; `null` on the last page). Each message has `id`, `direction`, `to` (the contact's number), `contactUserId`, `type`, `content`, `wamid`, `status`, `sentAt` and `createdAt`. An agent with no public address reads its new messages here, with `direction=inbound` and `since`: the loop is in the polling reference of this skill (`references/polling.md`).
 
 ## Typing indicator
 

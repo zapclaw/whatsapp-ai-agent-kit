@@ -25,6 +25,7 @@ ZapClaw is a gateway to Meta's official WhatsApp Cloud API with Coexistence: the
 - The user wants a working agent for their business: run **interview mode** below, then wire a starter.
 - The user wants to send a message from code: use the send routes below and [references/api.md](references/api.md).
 - The user wants to receive messages: [references/webhook.md](references/webhook.md).
+- The agent runs where no webhook can reach it (a hosted agent sandbox, a scheduled job, no public address): [references/polling.md](references/polling.md).
 - The user asks about templates, the 24 hour window or opt in: [references/messaging-rules.md](references/messaging-rules.md).
 
 ## Facts you need
@@ -80,7 +81,7 @@ Rules for the endpoint (full code in [references/webhook.md](references/webhook.
 4. Deduplicate on `data.message_id`: the same message can arrive again on a retry or a resend.
 5. Act only on `message.received` with `data.type` equal to `text`. Ignore `message.status`, `message.echo` (a message the business typed on the phone), `account.*` and every other event. Media and other types are not text; decide with the owner what the agent says to them.
 6. Identify the contact by `data.user_id` (the stable Business-Scoped User ID) and keep `data.from` as a display value: `from` can be `null` when the person hides their number. Reply to `from`, or to `user_id` when `from` is `null`.
-7. The webhook URL must be a public https address. Local development needs a tunnel in front of the local server.
+7. The webhook URL must be a public https address. Local development needs a tunnel in front of the local server. Where no public address is possible (a hosted agent sandbox, a scheduled job with outbound access only), read new messages by polling instead, exactly as [references/polling.md](references/polling.md) says: `since`, 60 seconds between rounds, ids deduplicated, `Retry-After` obeyed.
 
 ## Interview mode
 

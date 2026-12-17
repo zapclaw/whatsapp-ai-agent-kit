@@ -23,7 +23,7 @@ Este kit é para **uso empresarial**: responder a pessoas que escreveram primeir
 4. **Rode um starter localmente.**
    - Node 24 ou superior: `cd starters/node && npm ci && cp .env.example .env`, preencha as chaves e rode `npm test && npm start`.
    - Python 3.12 ou superior: `cd starters/python && python -m venv .venv`, ative o ambiente, `pip install -r requirements.txt && cp .env.example .env`, preencha as chaves e rode `python -m unittest discover -s tests -t .` e `python -m app.server`.
-5. **Exponha com qualquer túnel.** O ZapClaw só chama endereços https públicos; coloque um túnel na frente de `localhost:3000`.
+5. **Exponha com qualquer túnel.** O ZapClaw só chama endereços https públicos; coloque um túnel na frente de `localhost:3000`. Nenhum endereço público, como num agente hospedado por terceiros? Os starters recebem por webhook, mas um agente pode ler as mensagens novas por consulta periódica: veja `skills/zapclaw-whatsapp/references/polling.md` (em inglês).
 6. **Cole a URL no ZapClaw.** Na página **Webhook** do painel, defina a URL como `https://<seu host público>/webhook` e salve. Envie uma mensagem de WhatsApp para o seu número, de outro celular, e veja o agente responder.
 
 A [documentação do ZapClaw](https://zapclaw.app/docs.html?utm_source=github&utm_medium=referral&utm_campaign=ai-agent-kit) descreve a API, os payloads do webhook e os erros.

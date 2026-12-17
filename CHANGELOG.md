@@ -2,6 +2,10 @@
 
 All notable changes to this repository are listed here. The format follows Keep a Changelog and the project follows semantic versioning.
 
+## 1.1.0 (2026-12-17)
+
+- Skill `zapclaw-whatsapp`: a polling reference (`references/polling.md`) for an agent that no webhook can reach, with the loop (`since`, 60 seconds between rounds, ids deduplicated, `Retry-After` obeyed, a wider read once an hour for late messages) and an example in Python; `GET /api/v1/send/messages` in the API reference; and a pointer to it in the READMEs.
+
 ## 1.0.0 (2026-12-03)
 
 First release.
