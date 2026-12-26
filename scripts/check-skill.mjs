@@ -47,6 +47,15 @@ const known = new Set(['name', 'description', 'license', 'compatibility', 'metad
 for (const key of Object.keys(fields)) if (!known.has(key)) fail(`unknown front matter field: ${key}`);
 if (fields.metadata && typeof fields.metadata !== 'object') fail('metadata must be a map');
 
+// The skill carries the version of the repository, the first heading of CHANGELOG.md:
+// an agent that installed the skill alone can then tell which release it holds.
+const changelog = join(dir, '..', '..', 'CHANGELOG.md');
+if (existsSync(changelog)) {
+  const released = readFileSync(changelog, 'utf8').match(/^## (\d+\.\d+\.\d+)\b/m)?.[1];
+  const version = fields.metadata?.version;
+  if (released && version !== released) fail(`metadata.version is "${version}" and CHANGELOG.md is at ${released}: keep them equal`);
+}
+
 const lines = body.split('\n').length;
 if (lines >= 500) fail(`the SKILL.md body has ${lines} lines; keep it under 500`);
 

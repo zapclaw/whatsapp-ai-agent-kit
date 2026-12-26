@@ -1,11 +1,11 @@
 ---
 name: zapclaw-whatsapp
-description: Teaches a coding agent to build WhatsApp messaging on the ZapClaw API, the official WhatsApp Cloud API gateway for businesses. Covers sending text, template and media messages, verifying the X-ZapClaw-Signature webhook header, the 24 hour customer service window, approved templates, opt in and business only use, and an interview mode that asks a business owner about the business and writes the instructions file of a WhatsApp AI agent. Use when the user mentions ZapClaw, a WhatsApp bot or AI agent for a business, WhatsApp webhooks or templates, or asks to set up, interview for, customize or deploy this kit.
+description: Teaches a coding agent to build WhatsApp messaging on the ZapClaw API, a gateway to Meta's official WhatsApp Cloud API for businesses. Covers sending text, template and media messages, verifying the X-ZapClaw-Signature webhook header, the 24 hour customer service window, approved templates, opt in and business only use, and an interview mode that asks a business owner about the business and writes the instructions file of a WhatsApp AI agent. Use when the user mentions ZapClaw, a WhatsApp bot or AI agent for a business, WhatsApp webhooks or templates, or asks to set up, interview for, customize or deploy this kit.
 license: MIT
 compatibility: Needs a ZapClaw account with a connected WhatsApp number and API key. Network access to https://api.zapclaw.app. The starters need Node 24 or later, or Python 3.12 or later.
 metadata:
   author: zapclaw
-  version: "1.0.0"
+  version: "1.1.1"
 ---
 
 # ZapClaw WhatsApp
@@ -100,7 +100,7 @@ How to run it:
 
 ## Wiring a starter
 
-Two starters share the same behavior, settings and instructions file: `starters/node` and `starters/python`. Pick the language the user already works in. For each starter:
+Two starters share the same behavior, settings and instructions file: `starters/node` and `starters/python`, in the repository of this kit, https://github.com/zapclaw/whatsapp-ai-agent-kit. If this skill was installed on its own, with no copy of that repository around it, create one first (it is a template repository) and work there. Pick the language the user already works in. For each starter:
 
 1. Copy `.env.example` to `.env` and ask the user to fill `ZAPCLAW_API_KEY`, `ZAPCLAW_WEBHOOK_SECRET` and `ANTHROPIC_API_KEY` themselves.
 2. Start it (`npm start` in `starters/node`, `python -m app.server` in `starters/python`) and run its tests first (`npm test`, `python -m unittest discover -s tests -t .`).
