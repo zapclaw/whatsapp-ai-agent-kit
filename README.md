@@ -13,6 +13,8 @@ What is in the box:
 
 Prefer n8n, an MCP client or a shared inbox for your team? See the [related repositories](#related-repositories).
 
+Want the assistant you already use (Claude, ChatGPT, Cursor or Codex) to read and answer on the number, with no agent of your own to run? See [how each assistant connects](https://zapclaw.app/whatsapp-for-ai-assistants.html).
+
 This kit is for **business use**: answering people who wrote to your number first. It never starts a conversation with free text. WhatsApp allows free form replies only inside the 24 hour customer service window that opens when the customer writes; to write first or later, you need an approved template and the person's opt in. Do not use it for bulk messaging to people who did not ask for it.
 
 ## Five minute path

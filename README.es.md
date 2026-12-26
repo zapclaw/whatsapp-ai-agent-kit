@@ -13,6 +13,8 @@ Qué incluye:
 
 ¿Prefieres n8n, un cliente MCP o una bandeja compartida para tu equipo? Consulta los [repositorios relacionados](#repositorios-relacionados).
 
+¿Quieres que el asistente que ya usas (Claude, ChatGPT, Cursor o Codex) lea y responda en el número, sin ejecutar un agente propio? Mira [cómo se conecta cada asistente](https://zapclaw.app/es/whatsapp-for-ai-assistants.html).
+
 Este kit es para **uso empresarial**: responder a personas que escribieron primero a tu número. Nunca inicia una conversación con texto libre. WhatsApp solo permite respuestas libres dentro de la ventana de atención de 24 horas, que se abre cuando el cliente escribe; para escribir primero o después de ese plazo hace falta una plantilla aprobada y el consentimiento (opt in) de la persona. No lo uses para envíos masivos a quien no los pidió.
 
 ## Camino de cinco minutos
